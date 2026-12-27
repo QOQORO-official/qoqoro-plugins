@@ -1,0 +1,54 @@
+{
+  "plugins": [
+    {
+      "id": "com.qoqoro.geometric-arabic",
+      "path": "arabic",
+      "category": "Fonts"
+    },
+    {
+      "id": "com.qoqoro.hebrew",
+      "path": "hebrew",
+      "category": "Fonts"
+    },
+    {
+      "id": "com.qoqoro.google-fonts",
+      "path": "google-fonts",
+      "category": "Fonts"
+    },
+    {
+      "id": "com.qoqoro.japanese",
+      "path": "japanese",
+      "category": "Themes"
+    },
+    {
+      "id": "com.qoqoro.retro-windows",
+      "path": "retro-computers",
+      "category": "Themes"
+    },
+    {
+      "id": "com.qoqoro.pixel-cursors",
+      "path": "pixel-cursors",
+      "category": "Pointers"
+    },
+    {
+      "id": "com.qoqoro.report-kit",
+      "path": "report-kit",
+      "category": "Templates & programs"
+    },
+    {
+      "id": "com.qoqoro.database-views",
+      "path": "database-views",
+      "category": "Templates & programs"
+    },
+    {
+      "id": "com.qoqoro.writing-kit",
+      "path": "writing-kit",
+      "category": "QoChart blocks"
+    },
+    {
+      "id": "com.qoqoro.plugin-demo",
+      "path": "plugin-demo",
+      "category": "Examples"
+    }
+  ]
+}

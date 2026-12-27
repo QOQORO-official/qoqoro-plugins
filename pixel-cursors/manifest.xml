@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  An example QOQORO mouse-pointer pack. Each <cursors> set shows up in QoWrite
+  under Misc -> Themes -> Mouse pointer, for every app in the QOQORO window.
+
+  <cursor role="..." src="file.svg|.png|.webp|.cur" x="hotspot x" y="hotspot y"/>
+  roles: default pointer text vertical-text move grab grabbing crosshair
+         not-allowed wait progress help copy ns-resize ew-resize nwse-resize
+         nesw-resize col-resize row-resize zoom-in zoom-out
+  A role left out falls back to a related one (grab -> pointer, col-resize ->
+  ew-resize, ...), and finally to "default". The hotspot is in image pixels.
+  Keep images at most 128 x 128 (browsers ignore larger cursors) and 256 KB.
+
+  On Windows, macOS and Android the browser draws the images itself. An iPad
+  ignores custom cursor images, so QOQORO draws the set over the page there.
+-->
+<qnotePlugin id="com.qoqoro.pixel-cursors" name="Pixel Cursors" version="1.0.0" author="QOQORO">
+  <description>An example mouse-pointer pack: crisp 1-bit pixel pointers after the classic 9x set (arrow, hand, I-beam, resize and move arrows, hourglass), black outlines on white so they read on any paper. Works on Windows and, drawn by QOQORO, on an iPad with a mouse or trackpad.</description>
+
+  <cursors id="pixel" name="Pixel 1-bit" description="Classic 9x-style pixel pointers, drawn at 2x.">
+    <cursor role="default" src="cursors/arrow.svg" x="0" y="0"/>
+    <cursor role="pointer" src="cursors/hand.svg" x="10" y="0"/>
+    <cursor role="grab" src="cursors/hand.svg" x="10" y="0"/>
+    <cursor role="grabbing" src="cursors/fist.svg" x="12" y="8"/>
+    <cursor role="text" src="cursors/ibeam.svg" x="8" y="18"/>
+    <cursor role="move" src="cursors/move.svg" x="18" y="16"/>
+    <cursor role="crosshair" src="cursors/cross.svg" x="16" y="16"/>
+    <cursor role="not-allowed" src="cursors/no.svg" x="14" y="14"/>
+    <cursor role="wait" src="cursors/wait.svg" x="10" y="16"/>
+    <cursor role="progress" src="cursors/wait.svg" x="10" y="16"/>
+    <cursor role="ew-resize" src="cursors/ew.svg" x="20" y="8"/>
+    <cursor role="col-resize" src="cursors/ew.svg" x="20" y="8"/>
+    <cursor role="ns-resize" src="cursors/ns.svg" x="8" y="20"/>
+    <cursor role="row-resize" src="cursors/ns.svg" x="8" y="20"/>
+    <cursor role="nwse-resize" src="cursors/nwse.svg" x="10" y="10"/>
+    <cursor role="nesw-resize" src="cursors/nesw.svg" x="12" y="10"/>
+  </cursors>
+</qnotePlugin>

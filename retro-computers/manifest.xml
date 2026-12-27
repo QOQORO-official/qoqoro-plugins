@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  A QoWrite theme pack. Each <theme> shows up in QoWrite under Misc -> Themes.
+
+  <palette scheme="light|dark"> recolours QoWrite itself, canvas included:
+    accent surface ink border hover selected desk page pageBorder muted field
+  (all #rgb or #rrggbb; anything left out is derived from surface/ink/accent).
+  "page" is offered, not forced: the paper colour belongs to the document.
+
+  <var name="x" value="..." label="..."/> inside a palette becomes the CSS custom
+  property "x" (with the usual two-dash prefix) for the stylesheet: colours,
+  gradients, shadows, lengths and font lists only, never url(). A labelled
+  #rrggbb var is offered to users in Misc -> Themes -> Customize colours,
+  next to the palette colours.
+
+  <stylesheet src="file.css"/> is the skin. The server removes @import and
+  remote url(); url(icons/a.svg) inside the pack is inlined. Scope rules
+  under html[data-qnote-plugin-theme] so they win over QoWrite's own, and use
+  html[data-qnote-scheme="dark"] for dark-only rules.
+
+  app="..." on <theme>, <template>, <program>, <sticker> and <menu> says which
+  editor it is for: qowrite, qoslides, qoreader, qosheet or qochart, several
+  separated by spaces, or "all". Saying nothing means qowrite, so a pack
+  written before the other editors had themes keeps dressing QoWrite only.
+
+  <sticker name="..." src="art/star.svg" app="qowrite qosheet"/> adds a stamp
+  to Drawing mode. <menu name="..." target="image" where="after:crop"> adds
+  items to a context menu: its body is XML (<item label="..." command="..."/>)
+  or, with language="lua", a Luau script that returns the items. Both are
+  listed by /api/library and go away when the pack is switched off or
+  deleted, as themes and templates do.
+-->
+<qnotePlugin id="com.qoqoro.retro-windows" name="Retro Computers" version="1.2.0" author="QOQORO">
+  <description>Vintage computer looks for QoWrite. Retro Windows: beveled Windows 9x chrome on a teal desktop, after the Retro Windows Obsidian theme by codeisconfusing. Pixel C64: 8-bit pixel art with a pixel font, a beige home computer in light mode and a blue BASIC-style screen in dark mode.</description>
+
+  <theme id="retro-windows" name="Retro Windows" description="Classic grey 3D chrome on a teal desktop, with a dark variant.">
+    <palette scheme="light" accent="#000080" surface="#c0c0c0" ink="#000000" border="#808080"
+             hover="#c0c0c0" selected="#000080" desk="#008080" page="#ffffff" pageBorder="#000000"
+             muted="#404040" field="#ffffff">
+      <var name="rw-light" value="#ffffff" label="Bevel highlight"/>
+      <var name="rw-hilite" value="#dfdfdf" label="Bevel inner highlight"/>
+      <var name="rw-shadow" value="#808080" label="Bevel shadow"/>
+      <var name="rw-dark" value="#0a0a0a" label="Bevel outline"/>
+      <var name="rw-title-a" value="#000080" label="Title bar (left)"/>
+      <var name="rw-title-b" value="#1084d0" label="Title bar (right)"/>
+      <var name="rw-title-ink" value="#ffffff" label="Title bar text"/>
+      <var name="rw-select-ink" value="#ffffff" label="Selected text"/>
+      <var name="rw-tip" value="#ffffe1" label="Tooltip"/>
+    </palette>
+    <palette scheme="dark" accent="#8cb4ff" surface="#3a3a3a" ink="#e0e0e0" border="#555555"
+             hover="#3a3a3a" selected="#4f6fb0" desk="#1e1e1e" page="#2a2a2a" pageBorder="#0a0a0a"
+             muted="#b0b0b0" field="#1e1e1e">
+      <var name="rw-light" value="#888888" label="Bevel highlight"/>
+      <var name="rw-hilite" value="#666666" label="Bevel inner highlight"/>
+      <var name="rw-shadow" value="#262626" label="Bevel shadow"/>
+      <var name="rw-dark" value="#0a0a0a" label="Bevel outline"/>
+      <var name="rw-title-a" value="#22306b" label="Title bar (left)"/>
+      <var name="rw-title-b" value="#4f6fb0" label="Title bar (right)"/>
+      <var name="rw-title-ink" value="#ffffff" label="Title bar text"/>
+      <var name="rw-select-ink" value="#ffffff" label="Selected text"/>
+      <var name="rw-tip" value="#2d2d2d" label="Tooltip"/>
+    </palette>
+    <stylesheet src="retro.css"/>
+  </theme>
+
+  <theme id="pixel-c64" name="Pixel C64" description="8-bit pixel art: square pixel outlines, hard drop shadows, dithered bars and a pixel font with Japanese (DotGothic16). Light is a beige home computer; dark is a blue BASIC-style screen with a blinking cursor.">
+    <palette scheme="light" accent="#b4493b" surface="#c3d1bd" ink="#2f2b26" border="#3d3a34"
+             hover="#d3dfcd" selected="#5b4b3e" desk="#a9bba5" page="#f3ecd2" pageBorder="#3d3a34"
+             muted="#6b6359" field="#f4edd3">
+      <var name="c64-frame" value="#b8a092" label="Case (title and status bar)"/>
+      <var name="c64-panel" value="#b4c5ae" label="Toolbar and dialog panels"/>
+      <var name="c64-outline" value="#3d3a34" label="Outlines"/>
+      <var name="c64-shadow" value="#8a7a6c" label="Key shadow"/>
+      <var name="c64-highlight" value="#eef3e8" label="Key highlight"/>
+      <var name="c64-inset" value="#d9cfb2" label="Field inner shadow"/>
+      <var name="c64-select-ink" value="#f4edd3" label="Selected text"/>
+    </palette>
+    <palette scheme="dark" accent="#b8c76f" surface="#4a3d99" ink="#e4e0ff" border="#1d1450"
+             hover="#5a4db0" selected="#b8c76f" desk="#352879" page="#e8e6fa" pageBorder="#1d1450"
+             muted="#a59fe0" field="#2a1f6b">
+      <var name="c64-frame" value="#6c5eb5" label="Case (title and status bar)"/>
+      <var name="c64-panel" value="#352879" label="Toolbar and dialog panels"/>
+      <var name="c64-outline" value="#1d1450" label="Outlines"/>
+      <var name="c64-shadow" value="#231a5a" label="Key shadow"/>
+      <var name="c64-highlight" value="#7d70c9" label="Key highlight"/>
+      <var name="c64-inset" value="#1d1450" label="Field inner shadow"/>
+      <var name="c64-select-ink" value="#1d1450" label="Selected text"/>
+    </palette>
+    <stylesheet src="pixel-c64.css"/>
+  </theme>
+</qnotePlugin>

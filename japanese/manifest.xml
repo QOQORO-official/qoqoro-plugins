@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  A QoWrite theme pack (format: see com.qoqoro.retro-windows/manifest.xml).
+  Each <theme> shows up in QoWrite under Misc -> Themes; labelled #rrggbb vars
+  are offered in Misc -> Theme -> Theme Color.
+  <background src="images/x.webp" blur="0"/> (.webp, .jpg or .png, up to 3 MB)
+  is the theme's default picture for the workspace background: it shows
+  behind the pages on the same layer as Misc -> Theme -> Background, whose
+  blur slider applies to it and where users can replace or remove it.
+-->
+<qnotePlugin id="com.qoqoro.japanese" name="Japanese" version="1.1.0" author="QOQORO">
+  <description>Japanese looks for QoWrite, made in Japan. Sakura: washi paper, sumi ink and cherry blossom in spring daylight, and yozakura (blossoms under the night sky) in dark mode. Cosmic Waves: an ukiyo-e great wave of galaxies carrying a pen-rocket, for knowledge and wisdom.</description>
+
+  <theme id="sakura" name="Sakura 桜" description="Spring daylight: washi paper, sumi ink, a blossoming branch and seigaiha waves. Dark is yozakura, cherry blossom at night.">
+    <palette scheme="light" accent="#c0365a" surface="#fdf7f5" ink="#2e2a2b" border="#dcbcc3"
+             hover="#f9e6ea" selected="#c0365a" desk="#efe2e0" page="#fffdf8" pageBorder="#d9c3c3"
+             muted="#86706f" field="#fffdf9">
+      <var name="sk-frame" value="#fbeef0" label="Title and status bar"/>
+      <var name="sk-panel" value="#fffaf8" label="Toolbar and dialog panels"/>
+      <var name="sk-line" value="#e6c9cf" label="Lines"/>
+      <var name="sk-blossom" value="#f4b6c6" label="Blossom"/>
+      <var name="sk-seal" value="#c8382c" label="Seal (shu vermilion)"/>
+      <var name="sk-select-ink" value="#ffffff" label="Selected text"/>
+      <var name="sk-shadow" value="#e9d4d6" label="Soft shadow"/>
+    </palette>
+    <palette scheme="dark" accent="#f2a2b8" surface="#232741" ink="#f1e8ea" border="#3b4062"
+             hover="#2f3456" selected="#c95a7c" desk="#151829" page="#f4ede1" pageBorder="#0d0f1f"
+             muted="#a9a3b8" field="#1a1d33">
+      <var name="sk-frame" value="#10132a" label="Title and status bar"/>
+      <var name="sk-panel" value="#1b1f37" label="Toolbar and dialog panels"/>
+      <var name="sk-line" value="#363b5e" label="Lines"/>
+      <var name="sk-blossom" value="#f6b8c8" label="Blossom"/>
+      <var name="sk-seal" value="#e0503e" label="Seal (shu vermilion)"/>
+      <var name="sk-select-ink" value="#ffffff" label="Selected text"/>
+      <var name="sk-shadow" value="#0b0d1c" label="Soft shadow"/>
+    </palette>
+    <stylesheet src="sakura.css"/>
+  </theme>
+
+  <theme id="cosmic-waves" name="Cosmic Waves 知恵の波" description="Ukiyo-e woodblock style: a great wave of galaxies and a pen-rocket behind the pages, bold sumi outlines, Prussian blue on foam cream by day, galaxy gold on the night sky in dark mode.">
+    <palette scheme="light" accent="#1f5f9e" surface="#f8f1df" ink="#0f2440" border="#14233a"
+             hover="#ece2c6" selected="#1f5f9e" desk="#0b2c4f" page="#fffbf1" pageBorder="#14233a"
+             muted="#56627a" field="#fffaf0">
+      <var name="cw-frame" value="#efe4c8" label="Title and status bar"/>
+      <var name="cw-panel" value="#f8f1df" label="Toolbar and dialog panels"/>
+      <var name="cw-outline" value="#14233a" label="Sumi outlines"/>
+      <var name="cw-wave" value="#44c2da" label="Wave"/>
+      <var name="cw-gold" value="#e7b250" label="Galaxy gold"/>
+      <var name="cw-seal" value="#d9452f" label="Seal (heart vermilion)"/>
+      <var name="cw-select-ink" value="#fffaf0" label="Selected text"/>
+      <var name="cw-shadow" value="#14233a" label="Print shadow"/>
+    </palette>
+    <palette scheme="dark" accent="#fedc91" surface="#0c3155" ink="#f5eedb" border="#000d1a"
+             hover="#164572" selected="#44c2da" desk="#012b4d" page="#fbf6e8" pageBorder="#000d1a"
+             muted="#9fb6cc" field="#08243f">
+      <var name="cw-frame" value="#01223d" label="Title and status bar"/>
+      <var name="cw-panel" value="#0a2c4d" label="Toolbar and dialog panels"/>
+      <var name="cw-outline" value="#000d1a" label="Sumi outlines"/>
+      <var name="cw-wave" value="#44c2da" label="Wave"/>
+      <var name="cw-gold" value="#fedc91" label="Galaxy gold"/>
+      <var name="cw-seal" value="#ff7a59" label="Seal (heart vermilion)"/>
+      <var name="cw-select-ink" value="#012b4d" label="Selected text"/>
+      <var name="cw-shadow" value="#000d1a" label="Print shadow"/>
+    </palette>
+    <background src="images/cosmic-waves.webp" blur="0"/>
+    <stylesheet src="cosmic-waves.css"/>
+  </theme>
+</qnotePlugin>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  A sample QoChart plugin pack. Every <node> wraps exactly one of QoChart's
+  built-in operations; a pack supplies the block's look, fields and sockets
+  and cannot run code of its own.
+
+  Operations and their parameters:
+    qnote.insertText             text, kind (text|h1|h2|h3|bullet|number|alpha)
+    qnote.setFontProperty        property (Bold|Italic|Underline|StrikeThrough|
+                                 Superscript|Subscript|Name|Size|Color|Highlight), value
+    qnote.setParagraphProperty   property (Alignment|Style|LineSpacing|SpaceBefore|
+                                 SpaceAfter|FirstLineIndent|List|ListLevel), value
+    doc.setShapeProperty         target, property, value
+    value.compute                name, value
+
+  <param value="..."/> is fixed; <param field="key"/> comes from one of the
+  node's own <field>s. kind="expr" fields take a Luau expression (and the
+  value builder); kind="text" fields are plain text.
+-->
+<qgraphPlugin id="com.qoqoro.writing-kit" name="Writing Kit" version="1.0.0" author="QOQORO">
+  <description>Ready-made writing blocks for QoWrite: section titles, to-do items, emphasis, centering and a draft variable.</description>
+
+  <node type="writingkit.section" label="Section title" color="#0f766e" icon="text"
+        width="230" height="76" description="Insert a level-2 section heading">
+    <field key="title" label="Title" kind="expr" default="&quot;New section&quot;"/>
+    <port name="title" type="string" direction="input"/>
+    <operation ref="qnote.insertText">
+      <param name="kind" value="h2"/>
+      <param name="text" field="title"/>
+    </operation>
+  </node>
+
+  <node type="writingkit.todo" label="To-do item" color="#0f766e" icon="check"
+        width="220" height="76" description="Insert a bulleted to-do line">
+    <field key="task" label="Task" kind="expr" default="&quot;☐ Something to do&quot;"/>
+    <port name="task" type="string" direction="input"/>
+    <operation ref="qnote.insertText">
+      <param name="kind" value="bullet"/>
+      <param name="text" field="task"/>
+    </operation>
+  </node>
+
+  <node type="writingkit.emphasis" label="Emphasis on/off" color="#be185d" icon="italic"
+        width="210" height="76" description="Turn italics on or off for what is typed next">
+    <field key="on" label="Italic" kind="expr" default="true"/>
+    <port name="on" type="bool" direction="input"/>
+    <operation ref="qnote.setFontProperty">
+      <param name="property" value="Italic"/>
+      <param name="value" field="on"/>
+    </operation>
+  </node>
+
+  <node type="writingkit.center" label="Center paragraph" color="#be185d" icon="indent"
+        width="210" height="64" description="Center the paragraph at the cursor">
+    <operation ref="qnote.setParagraphProperty">
+      <param name="property" value="Alignment"/>
+      <param name="value" value="center"/>
+    </operation>
+  </node>
+
+  <node type="writingkit.draft" label="Keep as draft" color="#6d28d9" icon="variable"
+        width="230" height="76" description="Store text in the variable `draft` for later blocks">
+    <field key="source" label="Text" kind="expr" default="&quot;First draft&quot;"/>
+    <port name="source" type="string" direction="input"/>
+    <port name="draft" type="string" direction="output"/>
+    <operation ref="value.compute">
+      <param name="name" value="draft"/>
+      <param name="value" field="source"/>
+    </operation>
+  </node>
+</qgraphPlugin>

@@ -1,0 +1,12 @@
+{"name": "Lab report", "objects": [
+  {"type": "heading", "level": "h1", "content": "{{title}}"},
+  {"type": "text", "content": "Author: "},
+  {"type": "custom_field", "name": "Author", "value": "{{author}}"},
+  {"type": "text", "content": "\n"},
+  {"type": "heading", "level": "h2", "content": "Objective"},
+  {"type": "text", "content": "Describe what the experiment set out to show.\n"},
+  {"type": "heading", "level": "h2", "content": "Results"},
+  {"type": "table", "numCols": 3, "rows": [["Sample", "Value", "Unit"], ["", "", ""]]},
+  {"type": "heading", "level": "h2", "content": "Discussion"},
+  {"type": "text", "content": "\n"}
+]}

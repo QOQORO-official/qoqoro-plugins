@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Hebrew fonts for QOQORO: Noto Sans Hebrew and Noto Serif Hebrew, variable
+  in weight (100-900) and width, from the Noto project
+  (https://github.com/notofonts/hebrew), SIL Open Font License 1.1 (OFL.txt).
+  Each family joins Main -> Font once the plugin is switched on; the editor
+  fetches a family's file only when a document uses it.
+-->
+<qnotePlugin id="com.qoqoro.hebrew" name="Hebrew עברית" version="1.0.0" author="QOQORO">
+  <description>Noto Sans Hebrew and Noto Serif Hebrew (Thin to Black), with niqqud and cantillation marks, for right-to-left text. From the Noto project; SIL Open Font License 1.1 (OFL.txt).</description>
+  <font family="Noto Sans Hebrew" label="Noto Sans Hebrew סנס" fallback="sans-serif" lang="he">
+    <face src="fonts/NotoSansHebrew-wdth-wght.ttf" weight="100 900" style="normal"/>
+  </font>
+  <font family="Noto Serif Hebrew" label="Noto Serif Hebrew סריף" fallback="serif" lang="he">
+    <face src="fonts/NotoSerifHebrew-wdth-wght.ttf" weight="100 900" style="normal"/>
+  </font>
+</qnotePlugin>

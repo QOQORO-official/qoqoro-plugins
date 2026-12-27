@@ -1,0 +1,16 @@
+{"name": "Database Views — Vault Folder Index", "objects": [
+  {"type": "heading", "level": "h1", "content": "Vault Base: {{folder}}"},
+  {"type": "text", "content": "Folder: "},
+  {"type": "custom_field", "name": "BaseFolder", "value": "{{folder}}"},
+  {"type": "text", "content": "  |  Columns: "},
+  {"type": "custom_field", "name": "BaseColumns", "value": "Name,Status,Priority,Owner,Due,Tags,Path"},
+  {"type": "text", "content": "  |  Sheet: "},
+  {"type": "custom_field", "name": "BaseSheetPath", "value": "bases/vault-index.csv"},
+  {"type": "text", "content": "  |  Storage: "},
+  {"type": "custom_field", "name": "BaseStorage", "value": "auto"},
+  {"type": "text", "content": "\n"},
+  {"type": "table", "numCols": 7, "rows": [
+    ["Name", "Status", "Priority", "Owner", "Due", "Tags", "Path"],
+    ["(Run 'Bases: Vault Notes -> Base Table')", "", "", "", "", "", ""]
+  ]}
+]}

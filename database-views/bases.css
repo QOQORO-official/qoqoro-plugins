@@ -1,0 +1,16 @@
+/* Database Views — crisp database-first workspace styling for QoWrite & QoqoroSheet */
+html[data-qnote-plugin-theme="com.qoqoro.database-views/database-views"] #qn-sheet-modal {
+  border-color: var(--nb-border, #e2e8f0);
+  box-shadow: 0 24px 64px rgba(30, 27, 75, 0.24);
+}
+html[data-qnote-plugin-theme="com.qoqoro.database-views/database-views"] #qn-sheet-bar {
+  background: var(--nb-bar, #f7f6fb);
+  border-bottom-color: var(--nb-border, #e2e8f0);
+}
+html[data-qnote-plugin-theme="com.qoqoro.database-views/database-views"] #qn-sheet-bar button.primary {
+  background: var(--q-theme-accent, #7c3aed);
+}
+html[data-qnote-plugin-theme="com.qoqoro.database-views/database-views"][data-qnote-scheme="dark"] #qn-sheet-bar {
+  background: #1e1b29;
+  border-bottom-color: #322c46;
+}

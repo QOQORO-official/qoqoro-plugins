@@ -1,0 +1,4 @@
+/* Scoped the way a pack must scope its CSS: under the attribute the editor
+   sets when a plugin theme is on, so it outranks the app's own stylesheet. */
+html[data-qnote-plugin-theme] .toolbar { letter-spacing: .02em; }
+html[data-qnote-plugin-theme] .brand { font-style: italic; }

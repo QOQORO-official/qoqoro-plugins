@@ -1,0 +1,363 @@
+/* Retro Windows for QoWrite.
+   The palette in manifest.xml sets --rw-* per scheme; this sheet only reads
+   them (and users can change them in Misc → Themes). Every rule sits
+   under html[data-qnote-plugin-theme], which outranks QoWrite's own
+   #qnote-root rules. */
+
+html[data-qnote-plugin-theme] {
+  /* The shared palette (user-adjustable in Misc → Themes) */
+  --rw-face: var(--qp-surface);
+  --rw-ink: var(--qp-ink);
+  --rw-field: var(--qp-field);
+  --rw-select: var(--qp-selected);
+  --rw-title: linear-gradient(90deg, var(--rw-title-a), var(--rw-title-b));
+  --rw-font: "Microsoft Sans Serif", "MS Sans Serif", Tahoma, Geneva, "Segoe UI", sans-serif;
+  /* The four classic bevels */
+  --rw-raised: inset -1px -1px var(--rw-dark), inset 1px 1px var(--rw-light), inset -2px -2px var(--rw-shadow), inset 2px 2px var(--rw-hilite);
+  --rw-pressed: inset -1px -1px var(--rw-light), inset 1px 1px var(--rw-dark), inset -2px -2px var(--rw-hilite), inset 2px 2px var(--rw-shadow);
+  --rw-sunken: inset -1px -1px var(--rw-light), inset 1px 1px var(--rw-shadow), inset -2px -2px var(--rw-hilite), inset 2px 2px var(--rw-dark);
+  --rw-window: inset -1px -1px var(--rw-dark), inset 1px 1px var(--rw-hilite), inset -2px -2px var(--rw-shadow), inset 2px 2px var(--rw-light);
+  --rw-status: inset -1px -1px var(--rw-hilite), inset 1px 1px var(--rw-shadow);
+  /* 50% dither, as on toggled buttons and scrollbar tracks */
+  --rw-dither: conic-gradient(var(--rw-light) 25%, var(--rw-face) 0 50%, var(--rw-light) 0 75%, var(--rw-face) 0);
+  --rw-arrow-up: url(icons/up-dark.svg);
+  --rw-arrow-down: url(icons/down-dark.svg);
+  --rw-arrow-left: url(icons/left-dark.svg);
+  --rw-arrow-right: url(icons/right-dark.svg);
+}
+html[data-qnote-plugin-theme][data-qnote-scheme="dark"] {
+  --rw-arrow-up: url(icons/up-light.svg);
+  --rw-arrow-down: url(icons/down-light.svg);
+  --rw-arrow-left: url(icons/left-light.svg);
+  --rw-arrow-right: url(icons/right-light.svg);
+}
+
+/* ── type ── */
+html[data-qnote-plugin-theme] #qnote-root,
+html[data-qnote-plugin-theme] #qnote-root :is(button, select, input, .tab-btn, .brand, #qnote-status),
+html[data-qnote-plugin-theme] :is(.qnote-dialog, .toolbar-popup, [id^="qoqoro-"][id$="-dialog"], #qnote-navigation) {
+  font-family: var(--rw-font) !important;
+  letter-spacing: 0 !important;
+}
+
+/* ── title bar + property-sheet tabs ── */
+/* QoWrite sizes its rows inline for its own chrome; let ours take its height. */
+html[data-qnote-plugin-theme] #qnote-root {
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto !important;
+}
+html[data-qnote-plugin-theme] #qnote-root #tab-strip {
+  position: relative;
+  align-items: flex-end;
+  gap: 0;
+  padding: 26px 6px 0 !important;
+  background: var(--rw-title) 3px 3px / calc(100% - 6px) 20px no-repeat, var(--rw-face) !important;
+  border: 0 !important;
+  box-shadow: inset 1px 1px var(--rw-hilite), inset 2px 2px var(--rw-light), inset -1px 0 var(--rw-dark), inset -2px 0 var(--rw-shadow);
+}
+html[data-qnote-plugin-theme] #qnote-root #tab-strip::before {
+  content: "QOQORO 書く";
+  position: absolute;
+  top: 5px;
+  left: 7px;
+  padding-left: 20px;
+  background: url(icons/window.svg) 0 50% / 16px 16px no-repeat;
+  color: var(--rw-title-ink);
+  font: bold 12px/16px var(--rw-font);
+  pointer-events: none;
+}
+html[data-qnote-plugin-theme] #qnote-root #tab-strip .brand { display: none !important; }
+html[data-qnote-plugin-theme] #qnote-root #tab-strip .tab-btn {
+  height: 24px !important;
+  margin: 0 -1px 0 0;
+  padding: 0 12px !important;
+  border: 0 !important;
+  border-radius: 4px 4px 0 0 !important;
+  background: var(--rw-face) !important;
+  color: var(--rw-ink) !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  box-shadow: inset 1px 1px var(--rw-hilite), inset 2px 2px var(--rw-light), inset -1px 0 var(--rw-dark), inset -2px 0 var(--rw-shadow);
+}
+html[data-qnote-plugin-theme] #qnote-root #tab-strip .tab-btn.active {
+  position: relative;
+  z-index: 1;
+  height: 27px !important;
+  margin: 0 -1px 0 -2px;
+  padding: 0 14px !important;
+  font-weight: 700 !important;
+}
+html[data-qnote-plugin-theme] #qnote-root #tab-strip .tab-btn:focus-visible { outline: 1px dotted var(--rw-ink) !important; outline-offset: -5px; }
+
+/* ── toolbar panel ── */
+html[data-qnote-plugin-theme] #qnote-root #toolbar-container {
+  background: var(--rw-face) !important;
+  border: 0 !important;
+  box-shadow: inset 1px 0 var(--rw-light), inset -1px -1px var(--rw-dark), inset -2px -2px var(--rw-shadow) !important;
+}
+html[data-qnote-plugin-theme] #qnote-root .group-label { color: var(--rw-ink) !important; }
+
+/* 3D buttons */
+html[data-qnote-plugin-theme] #qnote-root :is(.tool, .tool-text, .document-zoom button),
+html[data-qnote-plugin-theme] :is(.qnote-dialog, .toolbar-popup, [id^="qoqoro-"][id$="-dialog"], #qnote-navigation) button:not([data-crop-handle]) {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: var(--rw-face) !important;
+  color: var(--rw-ink) !important;
+  box-shadow: var(--rw-raised) !important;
+}
+html[data-qnote-plugin-theme] #qnote-root :is(.tool, .tool-text, .document-zoom button):hover,
+html[data-qnote-plugin-theme] :is(.qnote-dialog, .toolbar-popup, [id^="qoqoro-"][id$="-dialog"], #qnote-navigation) button:not([data-crop-handle]):hover {
+  background: var(--rw-face) !important;
+}
+html[data-qnote-plugin-theme] #qnote-root :is(.tool, .tool-text, .document-zoom button):active,
+html[data-qnote-plugin-theme] :is(.qnote-dialog, .toolbar-popup, [id^="qoqoro-"][id$="-dialog"], #qnote-navigation) button:not([data-crop-handle]):active {
+  box-shadow: var(--rw-pressed) !important;
+  padding-top: 1px !important;
+}
+/* A pressed-in toggle shows the dither, like Bold in WordPad */
+html[data-qnote-plugin-theme] #qnote-root .tool.active,
+html[data-qnote-plugin-theme] :is(.qnote-dialog, [id^="qoqoro-"][id$="-dialog"], #qnote-navigation) :is(button[aria-selected="true"], button[aria-checked="true"]) {
+  background: var(--rw-dither) 0 0 / 2px 2px !important;
+  color: var(--rw-ink) !important;
+  box-shadow: var(--rw-pressed) !important;
+}
+html[data-qnote-plugin-theme] :is(.qnote-dialog, [id^="qoqoro-"][id$="-dialog"]) :is(button.layout-primary, #math-apply) {
+  background: var(--rw-face) !important;
+  color: var(--rw-ink) !important;
+  font-weight: 700 !important;
+  outline: 1px solid var(--rw-dark);
+  outline-offset: -1px;
+}
+html[data-qnote-plugin-theme] :is(#qnote-root, .qnote-dialog, [id^="qoqoro-"][id$="-dialog"]) :is(button, select, input, textarea):focus-visible {
+  outline: 1px dotted var(--rw-ink) !important;
+  outline-offset: -4px !important;
+}
+
+/* Etched separators */
+html[data-qnote-plugin-theme] #qnote-root .sep {
+  width: 0 !important;
+  background: none !important;
+  border-left: 1px solid var(--rw-shadow) !important;
+  border-right: 1px solid var(--rw-light) !important;
+}
+
+/* Sunken fields and drop-down boxes */
+html[data-qnote-plugin-theme] #qnote-root :is(select, input:not([type="color"]):not([type="range"]):not([type="checkbox"]):not([type="radio"])),
+html[data-qnote-plugin-theme] :is(.qnote-dialog, [id^="qoqoro-"][id$="-dialog"], #qnote-navigation) :is(select, textarea, input:not([type="color"]):not([type="range"]):not([type="checkbox"]):not([type="radio"])) {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background-color: var(--rw-field) !important;
+  color: var(--rw-ink) !important;
+  box-shadow: var(--rw-sunken) !important;
+}
+html[data-qnote-plugin-theme] #qnote-root select,
+html[data-qnote-plugin-theme] :is(.qnote-dialog, [id^="qoqoro-"][id$="-dialog"], #qnote-navigation) select {
+  appearance: none !important;
+  padding-right: 24px !important;
+  /* the arrow button: arrow, then its bevel lines, then its face */
+  background-image:
+    var(--rw-arrow-down),
+    linear-gradient(var(--rw-light), var(--rw-light)), linear-gradient(var(--rw-light), var(--rw-light)),
+    linear-gradient(var(--rw-dark), var(--rw-dark)), linear-gradient(var(--rw-dark), var(--rw-dark)),
+    linear-gradient(var(--rw-face), var(--rw-face)) !important;
+  background-repeat: no-repeat !important;
+  background-size: 16px 16px, 16px 1px, 1px calc(100% - 4px), 16px 1px, 1px calc(100% - 4px), 16px calc(100% - 4px) !important;
+  background-position: right 2px center, right 2px top 2px, right 17px top 2px, right 2px bottom 2px, right 2px top 2px, right 2px top 2px !important;
+}
+html[data-qnote-plugin-theme] #qnote-root input[type="color"],
+html[data-qnote-plugin-theme] #qnote-root .color-chip {
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 3px !important;
+  background: var(--rw-face) !important;
+  box-shadow: var(--rw-raised) !important;
+}
+html[data-qnote-plugin-theme] :is(.qnote-dialog, [id^="qoqoro-"][id$="-dialog"]) :is(input[type="checkbox"], input[type="radio"]) {
+  accent-color: var(--rw-select);
+}
+
+/* Trackbar (zoom) */
+html[data-qnote-plugin-theme] #qnote-root input[type="range"] {
+  appearance: none;
+  height: 20px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html[data-qnote-plugin-theme] #qnote-root input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  background: var(--rw-field);
+  box-shadow: var(--rw-sunken);
+}
+html[data-qnote-plugin-theme] #qnote-root input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 11px;
+  height: 20px;
+  margin-top: -8px;
+  background: var(--rw-face);
+  box-shadow: var(--rw-raised);
+}
+html[data-qnote-plugin-theme] #qnote-root input[type="range"]::-moz-range-track { height: 4px; background: var(--rw-field); box-shadow: var(--rw-sunken); }
+html[data-qnote-plugin-theme] #qnote-root input[type="range"]::-moz-range-thumb { width: 11px; height: 20px; border: 0; border-radius: 0; background: var(--rw-face); box-shadow: var(--rw-raised); }
+
+/* ── status bar: one sunken panel per field ── */
+html[data-qnote-plugin-theme] #qnote-root #qnote-status {
+  gap: 4px;
+  padding: 2px 3px !important;
+  background: var(--rw-face) !important;
+  color: var(--rw-ink) !important;
+  border: 0 !important;
+  box-shadow: inset 0 1px var(--rw-light);
+  font-size: 11px !important;
+}
+html[data-qnote-plugin-theme] #qnote-root :is(#qnote-status-text, #doc-stats, #status-cursor, #zoom-value) {
+  padding: 2px 6px;
+  box-shadow: var(--rw-status);
+}
+html[data-qnote-plugin-theme] #qnote-root #qnote-status-text { flex: 1; min-width: 0; margin-right: 4px; }
+
+/* ── the desk around the page ── */
+html[data-qnote-plugin-theme] #qnote-root #qnote-canvas-stage { background-color: var(--qp-desk) !important; }
+html[data-qnote-plugin-theme] #qnote-root #qnote-ruler { background: var(--rw-face) !important; }
+html[data-qnote-plugin-theme] #qnote-root #qnote-ruler-track { background-color: var(--rw-field) !important; box-shadow: var(--rw-sunken); }
+
+/* ── scrollbars: dithered track, 3D thumb and arrow buttons ── */
+html[data-qnote-plugin-theme] :is(#qnote-scrollbar, #qnote-hscrollbar, #toolbar-container, #tab-strip, .qnote-dialog, [id^="qoqoro-"][id$="-dialog"], [id^="qoqoro-"][id$="-dialog"] *, .theme-panel, .nav-content, textarea) {
+  scrollbar-color: auto !important;
+  scrollbar-width: auto !important;
+}
+html[data-qnote-plugin-theme] #qnote-root :is(#qnote-scrollbar, #qnote-hscrollbar) { background: var(--rw-face) !important; }
+html[data-qnote-plugin-theme] ::-webkit-scrollbar { width: 16px; height: 16px; }
+html[data-qnote-plugin-theme] :is(#tab-strip, #toolbar-container)::-webkit-scrollbar { height: 8px; }
+html[data-qnote-plugin-theme] ::-webkit-scrollbar-track,
+html[data-qnote-plugin-theme] #qnote-root :is(#qnote-scrollbar, #qnote-hscrollbar)::-webkit-scrollbar-track {
+  background: var(--rw-dither) 0 0 / 2px 2px !important;
+  border: 0 !important;
+}
+html[data-qnote-plugin-theme] ::-webkit-scrollbar-thumb,
+html[data-qnote-plugin-theme] #qnote-root :is(#qnote-scrollbar, #qnote-hscrollbar, #toolbar-container)::-webkit-scrollbar-thumb {
+  background: var(--rw-face) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: var(--rw-raised);
+}
+html[data-qnote-plugin-theme] ::-webkit-scrollbar-corner { background: var(--rw-face); }
+html[data-qnote-plugin-theme] ::-webkit-scrollbar-button:single-button {
+  display: block;
+  width: 16px;
+  height: 16px;
+  background-color: var(--rw-face);
+  background-repeat: no-repeat;
+  background-position: center;
+  box-shadow: var(--rw-raised);
+}
+html[data-qnote-plugin-theme] ::-webkit-scrollbar-button:single-button:active { box-shadow: var(--rw-pressed); background-position: calc(50% + 1px) calc(50% + 1px); }
+html[data-qnote-plugin-theme] ::-webkit-scrollbar-button:single-button:vertical:decrement { background-image: var(--rw-arrow-up); }
+html[data-qnote-plugin-theme] ::-webkit-scrollbar-button:single-button:vertical:increment { background-image: var(--rw-arrow-down); }
+html[data-qnote-plugin-theme] ::-webkit-scrollbar-button:single-button:horizontal:decrement { background-image: var(--rw-arrow-left); }
+html[data-qnote-plugin-theme] ::-webkit-scrollbar-button:single-button:horizontal:increment { background-image: var(--rw-arrow-right); }
+html[data-qnote-plugin-theme] :is(#tab-strip, #toolbar-container)::-webkit-scrollbar-button { display: none; }
+@supports not selector(::-webkit-scrollbar) {
+  html[data-qnote-plugin-theme] * { scrollbar-color: var(--rw-face) var(--rw-hilite) !important; }
+}
+
+/* ── windows: dialogs, menus, the navigation pane ── */
+html[data-qnote-plugin-theme] :is(.qnote-dialog, #qnote-misc-dialog, [id^="qoqoro-"][id$="-dialog"], #qnote-navigation) {
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 28px 14px 12px !important;
+  /* the title bar scrolls with the content (local), so text never slides under it */
+  background: var(--rw-title) 3px 3px / calc(100% - 6px) 20px no-repeat local, var(--rw-face) !important;
+  color: var(--rw-ink) !important;
+  box-shadow: var(--rw-window), 4px 4px 0 #0005 !important;
+}
+html[data-qnote-plugin-theme] :is(.qnote-dialog, #qnote-misc-dialog, [id^="qoqoro-"][id$="-dialog"], #qnote-navigation)::backdrop {
+  background: transparent !important;
+  backdrop-filter: none !important;
+}
+/* The dialog's heading rides in its title bar */
+html[data-qnote-plugin-theme] :is(.qnote-dialog, #qnote-misc-dialog, [id^="qoqoro-"][id$="-dialog"]) h2 {
+  position: absolute;
+  top: 3px;
+  left: 6px;
+  right: 6px;
+  margin: 0 !important;
+  overflow: hidden;
+  color: var(--rw-title-ink) !important;
+  font: bold 12px/20px var(--rw-font) !important;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+/* The bridge's own dialogs draw their header, body and footer as bands */
+html[data-qnote-plugin-theme] [id^="qoqoro-"][id$="-dialog"] > div,
+html[data-qnote-plugin-theme] [id^="qoqoro-"][id$="-dialog"] > p {
+  border-color: var(--rw-shadow) !important;
+  background: transparent !important;
+  color: var(--rw-ink) !important;
+}
+html[data-qnote-plugin-theme] [id^="qoqoro-"][id$="-dialog"] [data-name],
+html[data-qnote-plugin-theme] [id^="qoqoro-"][id$="-dialog"] [data-theme] {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: var(--rw-field) !important;
+  box-shadow: var(--rw-sunken);
+}
+html[data-qnote-plugin-theme] [id^="qoqoro-"][id$="-dialog"] :is(h3, strong, [style*="color:#64748b"], [style*="color: rgb(100, 116, 139)"]) {
+  color: var(--rw-ink) !important;
+}
+html[data-qnote-plugin-theme] :is(.toolbar-popup, #qnote-object-menu, #qnote-math-menu, #qnote-font-size-menu, #qnote-crop-tools) {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: var(--rw-face) !important;
+  color: var(--rw-ink) !important;
+  box-shadow: var(--rw-window), 2px 2px 0 #0005 !important;
+}
+/* Menu items highlight in the selection colour */
+html[data-qnote-plugin-theme] :is(#qnote-object-menu, #qnote-math-menu, #qnote-font-size-menu, .toolbar-popup) :is(button, [role="menuitem"], [id^="qnote-font-size-option"]):hover {
+  background: var(--rw-select) !important;
+  color: var(--rw-select-ink) !important;
+  box-shadow: none !important;
+}
+html[data-qnote-plugin-theme] .qnote-dialog .layout-tabs button,
+html[data-qnote-plugin-theme] .qnote-nav-tabs button {
+  border-radius: 4px 4px 0 0 !important;
+  box-shadow: inset 1px 1px var(--rw-hilite), inset 2px 2px var(--rw-light), inset -1px 0 var(--rw-dark), inset -2px 0 var(--rw-shadow) !important;
+}
+html[data-qnote-plugin-theme] .qnote-dialog .layout-tabs button[aria-selected="true"],
+html[data-qnote-plugin-theme] .qnote-nav-tabs button[aria-selected="true"] {
+  background: var(--rw-face) !important;
+  font-weight: 700 !important;
+  color: var(--rw-ink) !important;
+}
+html[data-qnote-plugin-theme] .nav-result[aria-current="true"] {
+  background: var(--rw-select) !important;
+  color: var(--rw-select-ink) !important;
+  border-color: var(--rw-select) !important;
+}
+
+/* Tooltips */
+html[data-qnote-plugin-theme] #qnote-misc-tooltip {
+  border: 1px solid var(--rw-dark) !important;
+  border-radius: 0 !important;
+  background: var(--rw-tip) !important;
+  color: var(--rw-ink) !important;
+  box-shadow: none !important;
+  font: 11px var(--rw-font) !important;
+}
+
+/* Selected text in fields */
+html[data-qnote-plugin-theme] ::selection { background: var(--rw-select); color: var(--rw-select-ink); }
+
+/* A header band left holding only its title (now in the title bar) collapses */
+html[data-qnote-plugin-theme] [id^="qoqoro-"][id$="-dialog"] > div:has(> h2:only-child) {
+  height: 0;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+/* Connected to a server, the host shows the name: no title bar, more page */
+html.qoqoro-connected[data-qnote-plugin-theme] #qnote-root #tab-strip {
+  padding-top: 4px !important;
+  background: var(--rw-face) !important;
+}
+html.qoqoro-connected[data-qnote-plugin-theme] #qnote-root #tab-strip::before { display: none; }

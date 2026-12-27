@@ -1,0 +1,20 @@
+{"name": "Database Views — Research & Reading Hub", "objects": [
+  {"type": "heading", "level": "h1", "content": "{{title}}"},
+  {"type": "text", "content": "Folder: "},
+  {"type": "custom_field", "name": "BaseFolder", "value": "{{folder}}"},
+  {"type": "text", "content": "  |  Sheet: "},
+  {"type": "custom_field", "name": "BaseSheetPath", "value": "bases/research.csv"},
+  {"type": "text", "content": "  |  Storage: "},
+  {"type": "custom_field", "name": "BaseStorage", "value": "auto"},
+  {"type": "text", "content": "  |  Group: "},
+  {"type": "custom_field", "name": "BaseGroupBy", "value": "Status"},
+  {"type": "text", "content": "\n"},
+  {"type": "heading", "level": "h2", "content": "Literature & Notes Base"},
+  {"type": "table", "numCols": 8, "rows": [
+    ["Name", "Status", "Category", "Author", "Year", "Rating", "Done", "Tags"],
+    ["Attention Is All You Need", "Done", "Architecture", "Vaswani et al.", "2017", "5", "true", "transformer, nlp"],
+    ["Local-First Software", "In Progress", "Systems", "Kleppmann et al.", "2019", "5", "false", "crdt, local-first"],
+    ["Visual Database Views", "Todo", "UI/UX", "Moura", "2025", "4", "false", "views, bases"]
+  ]},
+  {"type": "text", "content": "\nTip: Right-click the table -> Database Views -> Vault Notes to pull the fields of your .qnote notes.\n"}
+]}

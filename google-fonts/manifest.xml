@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Free fonts from the Google Fonts library for QoWrite, Japanese (kanji and
+  kana) and Latin. Every family is licensed under the SIL Open Font
+  License 1.1; each family's licence is in licences/. Built by
+  scripts/build-google-fonts-pack.py.
+
+  QoWrite lists these under Main -> Font and fetches a family's files only
+  when a document uses it.
+-->
+<qnotePlugin id="com.qoqoro.google-fonts" name="Google Fonts" version="1.0.0" author="QOQORO">
+  <description>Free fonts from the Google Fonts library (SIL Open Font License 1.1): Noto Sans JP, Noto Serif JP, Zen Maru Gothic, Shippori Mincho, Klee One, M PLUS Rounded 1c, DotGothic16 and Yomogi for Japanese, with Inter, Open Sans, Lora, Merriweather, Playfair Display and Source Code Pro.</description>
+  <font family="Noto Sans JP" label="Noto Sans JP ゴシック" fallback="sans-serif" lang="ja">
+    <face src="fonts/NotoSansJP-wght.woff2" weight="100 900" style="normal"/>
+  </font>
+  <font family="Noto Serif JP" label="Noto Serif JP 明朝" fallback="serif" lang="ja">
+    <face src="fonts/NotoSerifJP-wght.woff2" weight="200 900" style="normal"/>
+  </font>
+  <font family="Zen Maru Gothic" label="Zen Maru Gothic 丸ゴシック" fallback="sans-serif" lang="ja">
+    <face src="fonts/ZenMaruGothic-Regular.woff2" weight="400" style="normal"/>
+    <face src="fonts/ZenMaruGothic-Bold.woff2" weight="700" style="normal"/>
+  </font>
+  <font family="Shippori Mincho" label="Shippori Mincho しっぽり明朝" fallback="serif" lang="ja">
+    <face src="fonts/ShipporiMincho-Regular.woff2" weight="400" style="normal"/>
+    <face src="fonts/ShipporiMincho-Bold.woff2" weight="700" style="normal"/>
+  </font>
+  <font family="Klee One" label="Klee One クレー" fallback="serif" lang="ja">
+    <face src="fonts/KleeOne-Regular.woff2" weight="400" style="normal"/>
+    <face src="fonts/KleeOne-SemiBold.woff2" weight="600" style="normal"/>
+  </font>
+  <font family="M PLUS Rounded 1c" label="M PLUS Rounded 1c まるもじ" fallback="sans-serif" lang="ja">
+    <face src="fonts/MPLUSRounded1c-Regular.woff2" weight="400" style="normal"/>
+    <face src="fonts/MPLUSRounded1c-Bold.woff2" weight="700" style="normal"/>
+  </font>
+  <font family="DotGothic16" label="DotGothic16 ドット" fallback="sans-serif" lang="ja">
+    <face src="fonts/DotGothic16-Regular.woff2" weight="400" style="normal"/>
+  </font>
+  <font family="Yomogi" label="Yomogi よもぎ 手書き" fallback="cursive" lang="ja">
+    <face src="fonts/Yomogi-Regular.woff2" weight="400" style="normal"/>
+  </font>
+  <font family="Inter" label="Inter" fallback="sans-serif" lang="en">
+    <face src="fonts/Inter-opsz-wght.woff2" weight="100 900" style="normal"/>
+    <face src="fonts/Inter-Italic-opsz-wght.woff2" weight="100 900" style="italic"/>
+  </font>
+  <font family="Open Sans" label="Open Sans" fallback="sans-serif" lang="en">
+    <face src="fonts/OpenSans-wdth-wght.woff2" weight="300 800" style="normal"/>
+  </font>
+  <font family="Lora" label="Lora" fallback="serif" lang="en">
+    <face src="fonts/Lora-wght.woff2" weight="400 700" style="normal"/>
+    <face src="fonts/Lora-Italic-wght.woff2" weight="400 700" style="italic"/>
+  </font>
+  <font family="Merriweather" label="Merriweather" fallback="serif" lang="en">
+    <face src="fonts/Merriweather-opsz-wdth-wght.woff2" weight="300 900" style="normal"/>
+  </font>
+  <font family="Playfair Display" label="Playfair Display" fallback="serif" lang="en">
+    <face src="fonts/PlayfairDisplay-wght.woff2" weight="400 900" style="normal"/>
+  </font>
+  <font family="Source Code Pro" label="Source Code Pro" fallback="monospace" lang="en">
+    <face src="fonts/SourceCodePro-wght.woff2" weight="200 900" style="normal"/>
+  </font>
+</qnotePlugin>

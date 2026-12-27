@@ -1,0 +1,225 @@
+{
+  "about": "The plugins QOQORO offers under Plugins → Browse. A download is unpacked only when it matches its sha256.",
+  "plugins": [
+    {
+      "id": "com.qoqoro.geometric-arabic",
+      "name": "Arabic عربي",
+      "version": "13.2.0",
+      "author": "QOQORO",
+      "app": "qnote",
+      "category": "Fonts",
+      "description": "Geometric Arabic NC v13 (Regular, Bold, Italic, Bold Italic): unjoined geometric Arabic letters, one per square, for horizontal or upright vertical text; line weight and letter widths matched to Hebrew. Harakat and hamza from Noto Kufi Arabic; SIL Open Font License 1.1 (OFL.txt). With Noto Naskh Arabic, the classic book and newspaper style of Arabic (OFL-NotoNaskhArabic.txt).",
+      "contents": {
+        "themes": 0,
+        "fonts": 3,
+        "pointers": 0,
+        "templates": 0,
+        "programs": 0,
+        "blocks": 0
+      },
+      "zip": "https://github.com/QOQORO-official/qoqoro-plugins/releases/download/packages/com.qoqoro.geometric-arabic-13.2.0.zip",
+      "bytes": 216558,
+      "sha256": "49eec86881d82908807a1acc0f0588ff756d6a8ee3b5077ef20153a2bd2c61be",
+      "repo": "https://github.com/QOQORO-official/qoqoro-plugins",
+      "dir": "arabic"
+    },
+    {
+      "id": "com.qoqoro.hebrew",
+      "name": "Hebrew עברית",
+      "version": "1.0.0",
+      "author": "QOQORO",
+      "app": "qnote",
+      "category": "Fonts",
+      "description": "Noto Sans Hebrew and Noto Serif Hebrew (Thin to Black), with niqqud and cantillation marks, for right-to-left text. From the Noto project; SIL Open Font License 1.1 (OFL.txt).",
+      "contents": {
+        "themes": 0,
+        "fonts": 2,
+        "pointers": 0,
+        "templates": 0,
+        "programs": 0,
+        "blocks": 0
+      },
+      "zip": "https://github.com/QOQORO-official/qoqoro-plugins/releases/download/packages/com.qoqoro.hebrew-1.0.0.zip",
+      "bytes": 64904,
+      "sha256": "77434a374b1bbb429814056c18f2a07983cee7ed01488f1a74f9c32a2c685827",
+      "repo": "https://github.com/QOQORO-official/qoqoro-plugins",
+      "dir": "hebrew"
+    },
+    {
+      "id": "com.qoqoro.google-fonts",
+      "name": "Google Fonts",
+      "version": "1.0.0",
+      "author": "QOQORO",
+      "app": "qnote",
+      "category": "Fonts",
+      "description": "Free fonts from the Google Fonts library (SIL Open Font License 1.1): Noto Sans JP, Noto Serif JP, Zen Maru Gothic, Shippori Mincho, Klee One, M PLUS Rounded 1c, DotGothic16 and Yomogi for Japanese, with Inter, Open Sans, Lora, Merriweather, Playfair Display and Source Code Pro.",
+      "contents": {
+        "themes": 0,
+        "fonts": 14,
+        "pointers": 0,
+        "templates": 0,
+        "programs": 0,
+        "blocks": 0
+      },
+      "zip": "https://github.com/QOQORO-official/qoqoro-plugins/releases/download/packages/com.qoqoro.google-fonts-1.0.0.zip",
+      "bytes": 34166195,
+      "sha256": "d88f376f0bf69622f430739869d0cc1dbebf0f6ea7dda8dae8944a8884685410",
+      "repo": "https://github.com/QOQORO-official/qoqoro-plugins",
+      "dir": "google-fonts"
+    },
+    {
+      "id": "com.qoqoro.japanese",
+      "name": "Japanese",
+      "version": "1.1.0",
+      "author": "QOQORO",
+      "app": "qnote",
+      "category": "Themes",
+      "description": "Japanese looks for QoWrite, made in Japan. Sakura: washi paper, sumi ink and cherry blossom in spring daylight, and yozakura (blossoms under the night sky) in dark mode. Cosmic Waves: an ukiyo-e great wave of galaxies carrying a pen-rocket, for knowledge and wisdom.",
+      "contents": {
+        "themes": 2,
+        "fonts": 0,
+        "pointers": 0,
+        "templates": 0,
+        "programs": 0,
+        "blocks": 0
+      },
+      "zip": "https://github.com/QOQORO-official/qoqoro-plugins/releases/download/packages/com.qoqoro.japanese-1.1.0.zip",
+      "bytes": 204676,
+      "sha256": "b45f629d0c3501a07450f9ef73669fb5add96cf5830c02adb2ca0d12c16843c4",
+      "repo": "https://github.com/QOQORO-official/qoqoro-plugins",
+      "dir": "japanese"
+    },
+    {
+      "id": "com.qoqoro.retro-windows",
+      "name": "Retro Computers",
+      "version": "1.2.0",
+      "author": "QOQORO",
+      "app": "qnote",
+      "category": "Themes",
+      "description": "Vintage computer looks for QoWrite. Retro Windows: beveled Windows 9x chrome on a teal desktop, after the Retro Windows Obsidian theme by codeisconfusing. Pixel C64: 8-bit pixel art with a pixel font, a beige home computer in light mode and a blue BASIC-style screen in dark mode.",
+      "contents": {
+        "themes": 2,
+        "fonts": 0,
+        "pointers": 0,
+        "templates": 0,
+        "programs": 0,
+        "blocks": 0
+      },
+      "zip": "https://github.com/QOQORO-official/qoqoro-plugins/releases/download/packages/com.qoqoro.retro-windows-1.2.0.zip",
+      "bytes": 79590,
+      "sha256": "545315204b0ea688780b08a916f89bbf5667ffddffe151c1ec98ed528812a15f",
+      "repo": "https://github.com/QOQORO-official/qoqoro-plugins",
+      "dir": "retro-computers"
+    },
+    {
+      "id": "com.qoqoro.pixel-cursors",
+      "name": "Pixel Cursors",
+      "version": "1.0.0",
+      "author": "QOQORO",
+      "app": "qnote",
+      "category": "Pointers",
+      "description": "An example mouse-pointer pack: crisp 1-bit pixel pointers after the classic 9x set (arrow, hand, I-beam, resize and move arrows, hourglass), black outlines on white so they read on any paper. Works on Windows and, drawn by QOQORO, on an iPad with a mouse or trackpad.",
+      "contents": {
+        "themes": 0,
+        "fonts": 0,
+        "pointers": 1,
+        "templates": 0,
+        "programs": 0,
+        "blocks": 0
+      },
+      "zip": "https://github.com/QOQORO-official/qoqoro-plugins/releases/download/packages/com.qoqoro.pixel-cursors-1.0.0.zip",
+      "bytes": 11673,
+      "sha256": "755667e550025e52470daeb268575506c67a596245874f8c710be5f3208d8ca4",
+      "repo": "https://github.com/QOQORO-official/qoqoro-plugins",
+      "dir": "pixel-cursors"
+    },
+    {
+      "id": "com.qoqoro.report-kit",
+      "name": "Report Kit",
+      "version": "1.0.0",
+      "author": "QOQORO",
+      "app": "qnote",
+      "category": "Templates & programs",
+      "description": "A lab-report skeleton and a program that stamps a revision line.",
+      "contents": {
+        "themes": 0,
+        "fonts": 0,
+        "pointers": 0,
+        "templates": 1,
+        "programs": 1,
+        "blocks": 0
+      },
+      "zip": "https://github.com/QOQORO-official/qoqoro-plugins/releases/download/packages/com.qoqoro.report-kit-1.0.0.zip",
+      "bytes": 5545,
+      "sha256": "07e7c95b6d3889ee25c8967fecb6b0b23ff5cf9523ce51ac22cb1c5a6467239e",
+      "repo": "https://github.com/QOQORO-official/qoqoro-plugins",
+      "dir": "report-kit"
+    },
+    {
+      "id": "com.qoqoro.database-views",
+      "name": "Database Views",
+      "version": "1.0.0",
+      "author": "QOQORO",
+      "app": "qnote",
+      "category": "Templates & programs",
+      "description": "Database views for tables in QoWrite and QoqoroSheet: 7 views (Table, Board/Kanban, Gallery, List, Calendar, Timeline/Gantt, Chart), formulas, AND/OR filters, multi-column sort, relations/lookups/rollups, subtasks, live {{column}} placeholders, vault note indexing, and embedded QoqoroSheet editor sync over Server API or IndexedDB vaults.",
+      "contents": {
+        "themes": 1,
+        "fonts": 0,
+        "pointers": 0,
+        "templates": 4,
+        "programs": 11,
+        "blocks": 0
+      },
+      "zip": "https://github.com/QOQORO-official/qoqoro-plugins/releases/download/packages/com.qoqoro.database-views-1.0.0.zip",
+      "bytes": 37443,
+      "sha256": "e3a13ca1c340fa23e6ee1acba6d6f074d7d1543c82c377473531a6954ac79738",
+      "repo": "https://github.com/QOQORO-official/qoqoro-plugins",
+      "dir": "database-views"
+    },
+    {
+      "id": "com.qoqoro.writing-kit",
+      "name": "Writing Kit",
+      "version": "1.0.0",
+      "author": "QOQORO",
+      "app": "qochart",
+      "category": "QoChart blocks",
+      "description": "Ready-made writing blocks for QoWrite: section titles, to-do items, emphasis, centering and a draft variable.",
+      "contents": {
+        "themes": 0,
+        "fonts": 0,
+        "pointers": 0,
+        "templates": 0,
+        "programs": 0,
+        "blocks": 5
+      },
+      "zip": "https://github.com/QOQORO-official/qoqoro-plugins/releases/download/packages/com.qoqoro.writing-kit-1.0.0.zip",
+      "bytes": 5430,
+      "sha256": "25132bb206e14963596fe0dcbbf705d530a10ce4326ab42a345bd4ffdc962d93",
+      "repo": "https://github.com/QOQORO-official/qoqoro-plugins",
+      "dir": "writing-kit"
+    },
+    {
+      "id": "com.qoqoro.plugin-demo",
+      "name": "Plugin Demo",
+      "version": "1.0.0",
+      "author": "QOQORO",
+      "app": "qnote",
+      "category": "Examples",
+      "description": "Every kind of plugin content in one pack: a theme for the reader, another for the spreadsheet and chart editor, a drawing sticker, menu entries written in XML and in Luau, a Luau program and a spreadsheet template. Switch it off and all of it goes.",
+      "contents": {
+        "themes": 2,
+        "fonts": 0,
+        "pointers": 0,
+        "templates": 1,
+        "programs": 1,
+        "blocks": 0
+      },
+      "zip": "https://github.com/QOQORO-official/qoqoro-plugins/releases/download/packages/com.qoqoro.plugin-demo-1.0.0.zip",
+      "bytes": 7160,
+      "sha256": "e961c356e129e5f32f4b23863d125eec7f2a7e908424623f05e90d21cd3645b2",
+      "repo": "https://github.com/QOQORO-official/qoqoro-plugins",
+      "dir": "plugin-demo"
+    }
+  ]
+}

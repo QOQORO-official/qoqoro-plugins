@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Geometric Arabic NC v13: unjoined, geometric Arabic letters drawn to pair
+  with Hebrew forms. Each letter fills one square cell, so it suits vertical
+  text boxes with "Upright non-Kanji" ticked (letters stacked top to bottom).
+  The Tate family is the same letters, each 1000 units wide and centred like
+  a full-width kanji: use it for vertical text, the plain family for
+  horizontal. Noto Naskh Arabic (Noto project, SIL OFL 1.1) is the common
+  joined Naskh style, for ordinary Arabic text.
+  See README.md.
+-->
+<qnotePlugin id="com.qoqoro.geometric-arabic" name="Arabic عربي" version="13.2.0" author="QOQORO">
+  <description>Geometric Arabic NC v13 (Regular, Bold, Italic, Bold Italic): unjoined geometric Arabic letters, one per square, for horizontal or upright vertical text; line weight and letter widths matched to Hebrew. Harakat and hamza from Noto Kufi Arabic; SIL Open Font License 1.1 (OFL.txt). With Noto Naskh Arabic, the classic book and newspaper style of Arabic (OFL-NotoNaskhArabic.txt).</description>
+  <font family="Noto Naskh Arabic" label="Noto Naskh Arabic نسخ" fallback="serif" lang="ar">
+    <face src="fonts/NotoNaskhArabic-wght.woff2" weight="400 700" style="normal"/>
+  </font>
+  <font family="Geometric Arabic NC" label="Geometric Arabic NC هندسي" fallback="sans-serif" lang="ar">
+    <face src="fonts/GeometricArabicNCv13b-Regular.woff2" weight="400" style="normal"/>
+    <face src="fonts/GeometricArabicNCv13b-Bold.woff2" weight="700" style="normal"/>
+    <face src="fonts/GeometricArabicNCv13b-Italic.woff2" weight="400" style="italic"/>
+    <face src="fonts/GeometricArabicNCv13b-BoldItalic.woff2" weight="700" style="italic"/>
+  </font>
+  <font family="Geometric Arabic NC Tate" label="Geometric Arabic NC Tate 縦 (vertical)" fallback="sans-serif" lang="ar">
+    <face src="fonts/GeometricArabicNCv13bTate-Regular.woff2" weight="400" style="normal"/>
+    <face src="fonts/GeometricArabicNCv13bTate-Bold.woff2" weight="700" style="normal"/>
+    <face src="fonts/GeometricArabicNCv13bTate-Italic.woff2" weight="400" style="italic"/>
+    <face src="fonts/GeometricArabicNCv13bTate-BoldItalic.woff2" weight="700" style="italic"/>
+  </font>
+</qnotePlugin>

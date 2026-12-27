@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<qnotePlugin id="com.qoqoro.database-views" name="Database Views" version="1.0.0" author="QOQORO">
+  <description>Database views for tables in QoWrite and QoqoroSheet: 7 views (Table, Board/Kanban, Gallery, List, Calendar, Timeline/Gantt, Chart), formulas, AND/OR filters, multi-column sort, relations/lookups/rollups, subtasks, live {{column}} placeholders, vault note indexing, and embedded QoqoroSheet editor sync over Server API or IndexedDB vaults.</description>
+
+  <!-- Cohesive database workspace theme for QoWrite and embedded QoqoroSheet -->
+  <theme id="database-views" name="Database Views" app="qowrite qosheet"
+         description="A clean palette with violet accents for databases and spreadsheets.">
+    <palette scheme="light" accent="#7c3aed" surface="#ffffff" ink="#1e1b2e" border="#e5e2ee"
+             hover="#f4f1fb" selected="#7c3aed" desk="#f6f5fa" page="#ffffff" pageBorder="#dedae8"
+             muted="#64607a" field="#ffffff">
+      <var name="nb-bar" value="#f7f6fb" label="Database toolbar"/>
+      <var name="nb-border" value="#e5e2ee" label="Database border"/>
+    </palette>
+    <palette scheme="dark" accent="#a78bfa" surface="#1c1926" ink="#ece9f6" border="#322d44"
+             hover="#272336" selected="#8b5cf6" desk="#14121c" page="#221e2e" pageBorder="#100e17"
+             muted="#a19ab8" field="#191624">
+      <var name="nb-bar" value="#1e1b29" label="Database toolbar"/>
+      <var name="nb-border" value="#322d44" label="Database border"/>
+    </palette>
+    <stylesheet src="bases.css"/>
+  </theme>
+
+  <!-- Starter Templates (QoWrite) -->
+
+  <template name="Database Views — Project &amp; Task Tracker" app="qowrite"
+            description="Complete database Base with built-in table, subtasks, formulas, live {{column}} placeholders, and QoqoroSheet sync fields."
+            file="templates/project-tracker.json"/>
+
+  <template name="Database Views — Research &amp; Reading Hub" app="qowrite"
+            description="Papers, experiments, ratings, tags and vault notes in one table."
+            file="templates/reading-hub.json"/>
+
+  <template name="Database Views — Vault Folder Index" app="qowrite"
+            description="Auto-index all .qnote files and their custom fields in a Server or IndexedDB vault folder."
+            file="templates/vault-index.json"/>
+
+  <!-- QoqoroSheet Companion Template -->
+
+  <template name="Database Views — Format &amp; Aggregate Sheet" app="qosheet"
+            description="Style the active QoqoroSheet as a database with header formatting, summary formulas, and a quick bar chart."
+            file="luau/sheet/format.luau"/>
+
+  <!-- Context Menus (QoWrite) -->
+
+  <menu name="Database Views" target="table" app="qowrite">
+    <item label="Table View (Formulas, Filter, Sort &amp; Summary)" program="1"/>
+    <item label="Board View (Kanban)" program="2"/>
+    <item label="Gallery &amp; List View" program="3"/>
+    <item label="Calendar &amp; Timeline (Gantt) View" program="4"/>
+    <item label="Chart View (Summary + Diagram)" program="5"/>
+    <item label="Open in Embedded QoqoroSheet" program="6"/>
+    <item label="Sync Table → QoqoroSheet (Server / IndexedDB)" program="7"/>
+    <item label="Sync QoqoroSheet → Table (Server / IndexedDB)" program="8"/>
+    <item label="Relations, Lookups, Rollups &amp; Subtasks" program="9"/>
+    <item label="Resolve {{column}} Live Placeholders" program="10"/>
+    <item label="Vault Notes → Base Table" program="11"/>
+  </menu>
+
+  <menu name="Database Views" target="text" app="qowrite">
+    <item label="Bases: Table View (Formulas &amp; Summary)" program="1"/>
+    <item label="Bases: Board View (Kanban)" program="2"/>
+    <item label="Bases: Open in Embedded QoqoroSheet" program="6"/>
+    <item label="Bases: Resolve {{column}} Live Placeholders" program="10"/>
+    <item label="Bases: Vault Notes → Base Table" program="11"/>
+  </menu>
+
+  <!-- Programs. A program is the files of "file", one after the other: lib.luau reads and
+       draws, the next ones have a view each, and run/… says which view to draw. -->
+
+  <program name="Bases: Table View (Formulas, Filter, Sort &amp; Summary)" language="lua" app="qowrite"
+           description="Database-style table: formulas, AND/OR filter, multi-column sort, sub-items, typed columns (tags, people, dates, $, ☑) and a calculations row."
+           file="luau/lib.luau luau/table.luau luau/run/table.luau"/>
+
+  <program name="Bases: Board View (Kanban)" language="lua" app="qowrite"
+           description="Kanban lanes by BaseGroupBy with coloured lane tags, counts and property cards."
+           file="luau/lib.luau luau/board.luau luau/run/board.luau"/>
+
+  <program name="Bases: Gallery &amp; List View" language="lua" app="qowrite"
+           description="Card gallery (3 per row, colour band by status) and a single-line list with property chips."
+           file="luau/lib.luau luau/gallery.luau luau/list.luau luau/run/gallery-and-list.luau"/>
+
+  <program name="Bases: Calendar &amp; Timeline (Gantt) View" language="lua" app="qowrite"
+           description="Month calendar by the due date, and a day/week Gantt timeline from start to due."
+           file="luau/lib.luau luau/calendar.luau luau/timeline.luau luau/run/calendar-and-timeline.luau"/>
+
+  <program name="Bases: Chart View (Summary + Diagram)" language="lua" app="qowrite"
+           description="Horizontal bar chart of BaseChartAgg(BaseChartY) by BaseChartX, with values and shares."
+           file="luau/lib.luau luau/chart.luau luau/run/chart.luau"/>
+
+  <program name="Bases: Open in Embedded QoqoroSheet" language="lua" app="qowrite"
+           description="Open the real QoqoroSheet WASM spreadsheet editor right inside QoWrite, bound to Base_Data and synced with Server API or IndexedDB vault."
+           file="luau/sheet/open.luau"/>
+
+  <program name="Bases: Sync Table -&gt; QoqoroSheet (Server / IndexedDB)" language="lua" app="qowrite"
+           description="Push the built-in Base_Data table to QoqoroSheet via the Server API (/api/spreadsheet) or client-side IndexedDB vault."
+           file="luau/sheet/push.luau"/>
+
+  <program name="Bases: Sync QoqoroSheet -&gt; Table (Server / IndexedDB)" language="lua" app="qowrite"
+           description="Pull spreadsheet rows from Server API, IndexedDB vault, or open QoqoroSheet directly into QoWrite's Base_Data table."
+           file="luau/sheet/pull.luau"/>
+
+  <program name="Bases: Relations, Lookups, Rollups &amp; Subtasks" language="lua" app="qowrite"
+           description="Sub-item rollups (sum, average, min–max, done) over BaseRelationCol, plus lookups into Base_Related and target checks."
+           file="luau/lib.luau luau/relations.luau luau/run/relations.luau"/>
+
+  <program name="Bases: Resolve {{column}} Live Placeholders" language="lua" app="qowrite"
+           description="Draws the BaseLiveTemplate text with {{Column}} / {{Row.Column}} values from the active row, and updates the KPI fields."
+           file="luau/lib.luau luau/placeholders.luau luau/run/placeholders.luau"/>
+
+  <program name="Bases: Vault Notes -&gt; Base Table" language="lua" app="qowrite"
+           description="A table of the .qnote notes in BaseFolder and their fields, each linked to its note (BaseVaultTarget=Base_Data replaces Base_Data instead)."
+           file="luau/lib.luau luau/vault-notes.luau luau/run/vault-notes.luau"/>
+</qnotePlugin>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  A sample QoWrite plugin pack. It shows up in QoWrite's Misc -> Library, and its
+  templates in QoChart's "QNote template" block.
+
+  <template>: the same JSON QoWrite's Misc -> Templates uses: {"name", "objects": [...]}
+    with object types text (content), heading (content, level h1|h2|h3|title),
+    custom_field (name, value), page_break, table (rows/cols, or numCols plus
+    "rows" as a list of string lists), tags (value), style (formatting for
+    what follows). {{variable}} in content, name and value is filled in when
+    the template is inserted.
+  <program language="lua">: a Luau program for QoWrite's Misc -> Programs. It runs
+    in QoWrite's sandboxed worker: no network, files or page access.
+-->
+<qnotePlugin id="com.qoqoro.report-kit" name="Report Kit" version="1.0.0" author="QOQORO">
+  <description>A lab-report skeleton and a program that stamps a revision line.</description>
+
+  <template name="Lab report" description="Title, author field, sections and a results table" file="templates/lab-report.json"/>
+
+  <program name="Stamp revision" language="lua" description="Adds a dated revision line at the cursor" file="luau/stamp-revision.luau"/>
+</qnotePlugin>

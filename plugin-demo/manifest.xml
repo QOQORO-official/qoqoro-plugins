@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  One pack that uses every kind of thing a plugin can add, as a worked
+  example and as what tests/plugins.mjs checks the pipeline with.
+
+  app="..." on any of these says which editor it is for: qowrite, qoslides,
+  qoreader, qosheet, qochart, several separated by spaces, or "all". Leaving
+  it out means qowrite, so packs written before the other editors had themes
+  keep dressing QoWrite alone.
+-->
+<qnotePlugin id="com.qoqoro.plugin-demo" name="Plugin Demo" version="1.0.0" author="QOQORO">
+  <description>Every kind of plugin content in one pack: a theme for the reader, another for the spreadsheet and chart editor, a drawing sticker, menu entries written in XML and in Luau, a Luau program and a spreadsheet template. Switch it off and all of it goes.</description>
+
+  <!-- A theme for one editor only. -->
+  <theme id="reader-dusk" name="Reader Dusk" app="qoreader"
+         description="A quiet evening palette for QoReader, with its own stylesheet.">
+    <palette scheme="light" accent="#9b1b30" surface="#f7f5f2" ink="#241f1d" border="#ded5cc"
+             hover="#efe7df" selected="#9b1b30" desk="#e8e2db" page="#fffdfa" pageBorder="#d6cabd"
+             muted="#6f655d" field="#fffdfa">
+      <var name="demo-rule" value="#c9b8a6" label="Rules and separators"/>
+    </palette>
+    <palette scheme="dark" accent="#d8415a" surface="#221f24" ink="#ece7e3" border="#3a343b"
+             hover="#2c272e" selected="#d8415a" desk="#191619" page="#f4efe8" pageBorder="#0f0d10"
+             muted="#a59c99" field="#1d1a1f">
+      <var name="demo-rule" value="#453d47" label="Rules and separators"/>
+    </palette>
+    <stylesheet src="reader.css"/>
+  </theme>
+
+  <!-- A theme two editors share. -->
+  <theme id="grid-dusk" name="Grid Dusk" app="qosheet qochart"
+         description="The same palette for the spreadsheet and the chart editor.">
+    <palette scheme="light" accent="#9b1b30" surface="#ffffff" ink="#1f2937" border="#e3dcd4"
+             hover="#f3ece5" selected="#9b1b30" desk="#f6f2ee" page="#ffffff" pageBorder="#ded5cc"
+             muted="#5b5551" field="#ffffff"/>
+    <palette scheme="dark" accent="#d8415a" surface="#202024" ink="#e4e4e7" border="#323239"
+             hover="#2a2a30" selected="#d8415a" desk="#1b1b20" page="#26262b" pageBorder="#111115"
+             muted="#a1a1aa" field="#1b1b20"/>
+  </theme>
+
+  <!-- Drawing mode: a stamp, from a file in the pack. -->
+  <sticker name="Demo star" src="art/star.svg" app="qowrite qoslides"
+           description="A star to stamp on a page while drawing."/>
+
+  <!-- A context menu addition, written as XML. "target" is the menu it joins
+       (image, textbox, table, text); an item either names one of this pack's
+       programs by number or sends a command the editor already knows. -->
+  <menu name="Demo extras" target="image" app="qowrite">
+    <item label="Stamp a revision line" program="1"/>
+    <item label="Bring to front" command="context-front"/>
+  </menu>
+
+  <!-- The same thing decided by a script: it prints one JSON array, and the
+       editor runs it once when the pack loads, never while a menu is open. -->
+  <menu name="Demo extras (script)" target="textbox" app="qowrite" language="lua" file="luau/menu.luau"/>
+
+  <!-- A program, in the editors' sandboxed Luau: no network, files or page. -->
+  <program name="Stamp a revision line" language="lua" app="qowrite"
+           description="Types today's date at the cursor." file="luau/stamp-revision.luau"/>
+
+  <!-- A spreadsheet template: it shows up beside QoqoroSheet's own scripts. -->
+  <template name="Monthly totals" app="qosheet"
+            description="A small sheet script that totals the first column." file="luau/monthly-totals.luau"/>
+</qnotePlugin>
